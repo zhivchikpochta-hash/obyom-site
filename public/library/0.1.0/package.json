@@ -1,0 +1,7 @@
+{
+  "name": "obyom-3d",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./obyom-3d.js",
+  "types": "./index.d.ts"
+}

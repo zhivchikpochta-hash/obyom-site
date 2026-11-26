@@ -1,0 +1,9 @@
+{
+  "name": "obyom-3d",
+  "stable": "0.1.0",
+  "latest": "0.1.0",
+  "versions": [
+    "0.1.0"
+  ],
+  "entry": "/library/0.1.0/obyom-3d.js"
+}
