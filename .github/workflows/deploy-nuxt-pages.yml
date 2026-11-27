@@ -32,7 +32,10 @@ jobs:
         run: npm ci
 
       - name: Generate static Nuxt site
-        run: npm run generate
+        run: |
+          npm run validate:vue
+          npm run typecheck
+          npm run generate
         env:
           NODE_ENV: production
 

@@ -12,6 +12,7 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "typecheck": "nuxt typecheck",
+    "validate:vue": "node scripts/validate-vue-templates.mjs",
     "library:publish": "node scripts/publish-obyom-library.mjs"
   },
   "dependencies": {
@@ -22,6 +23,8 @@
   "devDependencies": {
     "@types/node": "^22.0.0",
     "typescript": "^5.9.3",
-    "vue-tsc": "^3.1.4"
+    "vue-tsc": "^3.1.4",
+    "@vue/compiler-sfc": "^3.5.44",
+    "tinyglobby": "^0.2.15"
   }
 }
