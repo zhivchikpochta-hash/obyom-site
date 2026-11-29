@@ -6,6 +6,11 @@ export default defineNuxtConfig({
   ssr: true,
   css: ['~/assets/main.css'],
   nitro: {},
+  runtimeConfig: {
+    public: {
+      apiBase: '/api',
+    },
+  },
   typescript: {
     strict: true,
     typeCheck: true,

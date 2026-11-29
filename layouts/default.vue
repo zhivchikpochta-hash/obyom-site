@@ -52,6 +52,8 @@ onMounted(() => {
       <div class="header-actions">
         <nav id="landing-nav" class="nav" aria-label="Основная навигация">
           <NuxtLink v-for="item in nav" :key="item.href" :class="{ 'nav-active': path === item.href }" :to="item.href">{{ item.label }}</NuxtLink>
+          <NuxtLink :class="{ 'nav-active': path === '/loga' }" to="/loga">Войти</NuxtLink>
+          <NuxtLink class="nav-cta" :class="{ 'nav-active': path === '/rega' }" to="/rega">Регистрация</NuxtLink>
           <a href="#how">Как это работает</a>
           <a class="nav-cta" href="mailto:3axap777@vk.com">Связаться</a>
         </nav>
