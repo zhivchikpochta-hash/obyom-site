@@ -14,6 +14,6 @@ const models = [
 <template>
   <section class="docs-hero"><p class="eyebrow">Interactive models</p><h1>See how your model can work in the browser.</h1><p class="docs-lead">Choose a model, rotate it, and explore the same kind of browser-based preview you can share with a client.</p></section>
   <div class="model-picker"><button v-for="item in models" :key="item.path" class="model-choice" :aria-current="model === item.path" @click="model = item.path; label = item.label">{{ item.label }}</button></div>
-  <ObyomViewer :key="model" :model-path="model" :model-label="label" />
+  <ObyomViewer bare :key="model" :model-path="model" :model-label="label" />
   <section class="feature-grid"><div class="feature"><strong>Rotate</strong><span>Inspect the form from any angle.</span></div><div class="feature"><strong>Share</strong><span>Give a client a link instead of a screenshot.</span></div><div class="feature"><strong>Approve</strong><span>Tie feedback to one exact model version.</span></div></section>
 </template>

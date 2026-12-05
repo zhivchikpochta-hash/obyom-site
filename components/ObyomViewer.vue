@@ -4,6 +4,7 @@ import { onBeforeUnmount, onMounted, ref } from 'vue';
 const props = withDefaults(defineProps<{
   modelPath: string;
   modelLabel?: string;
+  bare?: boolean;
 }>(), { modelLabel: '3D model' });
 
 const canvas = ref<HTMLCanvasElement | null>(null);
@@ -47,8 +48,8 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="viewer-card">
-    <div class="viewer-heading">
+  <div class="viewer-card" :class="{ 'viewer-card-bare': props.bare }">
+    <div v-if="!props.bare" class="viewer-heading">
       <p class="eyebrow">Interactive preview</p>
       <p class="status" role="status" aria-live="polite">{{ status }}</p>
     </div>
@@ -56,6 +57,6 @@ onBeforeUnmount(() => {
       <canvas ref="canvas" :aria-label="`${props.modelLabel} interactive 3D preview`" />
       <p v-if="message" class="message">{{ message }}</p>
     </div>
-    <p class="hint">↔ Drag to rotate the model. Touch gestures are supported.</p>
+    <p v-if="!props.bare" class="hint">↔ Drag to rotate the model. Touch gestures are supported.</p>
   </div>
 </template>
