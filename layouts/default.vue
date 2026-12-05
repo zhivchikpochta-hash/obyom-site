@@ -4,6 +4,7 @@ import { useRoute } from '#imports';
 
 const route = useRoute();
 const path = computed(() => route.path);
+const isDemoSection = computed(() => path.value.startsWith('/demo'));
 const nav = [
   { href: '/', label: 'Home' },
   { href: '/demo', label: 'Demo' },
@@ -51,8 +52,10 @@ onMounted(() => {
       <NuxtLink class="brand" to="/" aria-label="OBYOM — главная"><img src="/obyom-logo.svg" alt=""><span>OBYOM</span></NuxtLink>
       <div class="header-actions">
         <nav id="landing-nav" class="nav" aria-label="Основная навигация">
-          <NuxtLink v-for="item in nav" :key="item.href" :class="{ 'nav-active': path === item.href }" :to="item.href">{{ item.label }}</NuxtLink>
-          <a href="#how">Как это работает</a>
+          <template v-for="item in nav" :key="item.href">
+            <NuxtLink v-if="!isDemoSection || item.href === '/' || item.href === '/demo'" :class="{ 'nav-active': path === item.href }" :to="item.href">{{ item.label }}</NuxtLink>
+          </template>
+          <a v-if="!isDemoSection" href="#how">Как это работает</a>
           <a class="nav-cta" href="mailto:3axap777@vk.com">Связаться</a>
         </nav>
         <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Включить светлую тему" aria-pressed="false"><span aria-hidden="true">☼</span><span class="theme-label">Светлая тема</span></button>
