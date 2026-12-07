@@ -5,8 +5,8 @@ import { useRoute } from '#imports';
 const route = useRoute();
 const path = computed(() => route.path);
 const nav = [
-  { href: '/', label: 'Home' },
-  { href: '/demo', label: 'Demo' },
+  { href: '/', label: 'Главная' },
+  { href: '/demo', label: 'Демо' },
 ];
 
 onMounted(() => {
@@ -60,8 +60,8 @@ onMounted(() => {
     <main id="main"><slot /></main>
 
     <footer class="site-footer">
-      <div class="footer-contacts"><a href="mailto:3axap777@vk.com">Contact by email</a><a href="https://t.me/iopa3axap777" target="_blank" rel="noreferrer">Telegram</a></div>
-      <div class="footer-credit"><span>Developed by <a href="https://gitflic.ru/user/3axap777" target="_blank" rel="noreferrer">3axap777</a></span><span>© 2026</span></div>
+      <div class="footer-contacts"><a href="mailto:3axap777@vk.com">Написать на email</a><a href="https://t.me/iopa3axap777" target="_blank" rel="noreferrer">Telegram</a></div>
+      <div class="footer-credit"><span>Разработано <a href="https://gitflic.ru/user/3axap777" target="_blank" rel="noreferrer">3axap777</a></span><span>© 2026</span></div>
     </footer>
   </div>
 </template>

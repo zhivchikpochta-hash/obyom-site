@@ -8,8 +8,8 @@ const props = withDefaults(defineProps<{
 }>(), { modelLabel: '3D model' });
 
 const canvas = ref<HTMLCanvasElement | null>(null);
-const status = ref('Checking WebGPU support…');
-const message = ref('Loading viewer…');
+const status = ref('Проверяем поддержку WebGPU…');
+const message = ref('Загружаем просмотрщик…');
 let viewer: { start(): Promise<void>; load(path: string): Promise<void>; destroy(): void } | null = null;
 let startGeneration = 0;
 
@@ -17,8 +17,8 @@ onMounted(async () => {
   const generation = ++startGeneration;
   if (!canvas.value) return;
   if (!('gpu' in navigator)) {
-    status.value = 'WebGPU unavailable';
-    message.value = 'Use a current browser with WebGPU enabled.';
+    status.value = 'WebGPU недоступен';
+    message.value = 'Используйте современный браузер с включённым WebGPU.';
     return;
   }
 
@@ -35,8 +35,8 @@ onMounted(async () => {
     message.value = '';
   } catch (error) {
     console.error('Failed to initialize OBYOM viewer', error);
-    status.value = 'Viewer unavailable';
-    message.value = 'The model could not be initialized in this browser.';
+    status.value = 'Просмотрщик недоступен';
+    message.value = 'Не удалось запустить модель в этом браузере.';
   }
 });
 
@@ -50,13 +50,13 @@ onBeforeUnmount(() => {
 <template>
   <div class="viewer-card" :class="{ 'viewer-card-bare': props.bare }">
     <div v-if="!props.bare" class="viewer-heading">
-      <p class="eyebrow">Interactive preview</p>
+      <p class="eyebrow">Интерактивный просмотр</p>
       <p class="status" role="status" aria-live="polite">{{ status }}</p>
     </div>
     <div class="canvas-frame">
       <canvas ref="canvas" :aria-label="`${props.modelLabel} interactive 3D preview`" />
       <p v-if="message" class="message">{{ message }}</p>
     </div>
-    <p v-if="!props.bare" class="hint">↔ Drag to rotate the model. Touch gestures are supported.</p>
+    <p v-if="!props.bare" class="hint">↔ Перетаскивайте модель для вращения. Поддерживаются сенсорные жесты.</p>
   </div>
 </template>
