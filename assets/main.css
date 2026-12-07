@@ -88,3 +88,45 @@ h1 { max-width: 900px; font-size: clamp(48px, 8vw, 96px); line-height: .98; lett
   .window-top { gap: 10px; font-size: 11px; }
   .window-top > span:first-child { min-width: 0; overflow-wrap: anywhere; }
 }
+
+
+/* Landing hero: keep the copy and library preview as two bounded grid items. */
+.hero {
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+.hero-copy,
+.hero-preview,
+.hero-preview .viewer-card,
+.hero-preview .canvas-frame {
+  min-width: 0;
+}
+.hero-copy { max-width: 600px; }
+.hero-preview { width: 100%; min-width: 0; }
+.hero-preview .window-top { min-width: 0; }
+.hero-preview .viewer-card { width: 100%; margin: 0; box-sizing: border-box; }
+.hero-preview .canvas-frame {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.hero-preview .canvas-frame canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  box-sizing: border-box;
+}
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; align-items: start; gap: 40px; }
+  .hero-copy { max-width: none; }
+  .hero-preview .canvas-frame { aspect-ratio: 1; }
+}
