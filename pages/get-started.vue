@@ -25,9 +25,15 @@ const copy = {
     tryViewer: 'Открыть viewer ↗',
     versionsLabel: 'Версии библиотеки',
     versionsTitle: 'Выберите стабильную или последнюю версию.',
-    versionsText: 'Доступны готовые browser-бандлы, TypeScript-типы и package.json для каждой опубликованной версии.',
-    stable: 'Стабильная версия',
-    latest: 'Последняя версия',
+    versionsText: 'В npm опубликованы версии 0.1.0 и 0.1.1. Тег latest сейчас указывает на 0.1.1.',
+    npmLabel: 'npm-пакеты',
+    npmLatest: 'npm latest: 0.1.1',
+    npmVersion: 'Версия',
+    packagePage: 'Страница пакета',
+    installVersion: 'Установить эту версию',
+    browserLabel: 'Browser-файлы на obyom.org',
+    stable: 'Стабильная версия сайта',
+    latest: 'Последняя версия сайта',
     bundle: 'Browser bundle',
     types: 'TypeScript-типы',
     manifest: 'Манифест всех версий',
@@ -50,9 +56,15 @@ const copy = {
     tryViewer: 'Try the viewer ↗',
     versionsLabel: 'Library versions',
     versionsTitle: 'Choose the stable or latest release.',
-    versionsText: 'Each published version includes a browser bundle, TypeScript definitions, and package.json.',
-    stable: 'Stable release',
-    latest: 'Latest release',
+    versionsText: 'The npm package currently has versions 0.1.0 and 0.1.1. The npm latest tag points to 0.1.1.',
+    npmLabel: 'npm packages',
+    npmLatest: 'npm latest: 0.1.1',
+    npmVersion: 'Version',
+    packagePage: 'Package page',
+    installVersion: 'Install this version',
+    browserLabel: 'Browser files on obyom.org',
+    stable: 'Stable site release',
+    latest: 'Latest site release',
     bundle: 'Browser bundle',
     types: 'TypeScript definitions',
     manifest: 'Manifest of all versions',
@@ -117,6 +129,13 @@ await obyom.load('/assets/model.stl');</code></pre>
       <p class="step-label">{{ text.versionsLabel }}</p>
       <h2>{{ text.versionsTitle }}</h2>
       <p>{{ text.versionsText }}</p>
+      <h3>{{ text.npmLabel }} <span class="version-note">{{ text.npmLatest }}</span></h3>
+      <div class="version-links">
+        <a href="https://www.npmjs.com/package/obyom-3d/v/0.1.0" target="_blank" rel="noreferrer"><span>{{ text.npmVersion }} 0.1.0</span> <span>{{ text.packagePage }}</span></a>
+        <a href="https://www.npmjs.com/package/obyom-3d/v/0.1.1" target="_blank" rel="noreferrer"><span>{{ text.npmVersion }} 0.1.1</span> <span>{{ text.packagePage }}</span></a>
+        <a href="https://www.npmjs.com/package/obyom-3d#installation" target="_blank" rel="noreferrer"><span>npm install obyom-3d</span> <span>{{ text.npmLatest }}</span></a>
+      </div>
+      <h3>{{ text.browserLabel }}</h3>
       <div class="version-links">
         <a href="/library/0.1.0/obyom-3d.js">{{ text.stable }} <span>{{ text.bundle }}</span></a>
         <a href="/library/latest/obyom-3d.js">{{ text.latest }} <span>{{ text.bundle }}</span></a>
